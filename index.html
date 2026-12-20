@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TEDxKKWIEER 2026 — Sankalp: The Flame of Resolution</title>
+    <meta
+      name="description"
+      content="TEDxKKWIEER 2026: Sankalp (संकल्प) — The Flame of Resolution. Independently organized TEDx university event at K. K. Wagh Institute of Engineering Education and Research, Nashik, India on 18 March 2026."
+    />
+    <meta name="theme-color" content="#070709" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="TEDxKKWIEER" />
+    <meta property="og:title" content="TEDxKKWIEER 2026 — Sankalp: The Flame of Resolution" />
+    <meta
+      property="og:description"
+      content="Watch the 2026 talks from K. K. Wagh Institute of Engineering Education and Research, Nashik. Seven voices exploring resolve, leadership, heritage, sport, and art."
+    />
+    <meta property="og:url" content="https://www.ted.com/tedx/events/67197" />
+    <meta property="og:locale" content="en_IN" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="TEDxKKWIEER 2026 — Sankalp: The Flame of Resolution" />
+    <meta
+      name="twitter:description"
+      content="Seven voices carrying the flame of resolution at KKWIEER, Nashik — 18 March 2026."
+    />
+
+    <meta name="color-scheme" content="dark light" />
+    <!-- Default to dramatic stage dark mode unless user explicitly picks light or system -->
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('tedx-color-scheme');
+          var meta = document.querySelector('meta[name="color-scheme"]');
+          if (meta && (stored === 'light' || stored === 'dark' || stored === 'light dark')) {
+            meta.content = stored;
+          } else if (meta) {
+            meta.content = 'dark';
+          }
+        } catch (e) {
+          // Storage blocked; keep default meta content
+        }
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@500;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;0,900;1,500;1,700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

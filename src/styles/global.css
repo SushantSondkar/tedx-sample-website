@@ -1,0 +1,409 @@
+/* Base Reset, Typography, Stage Light-Line Dividers & Accessibility */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-padding-top: calc(var(--header-height) + 18px);
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--ink);
+  background-color: var(--bg);
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+  transition: background-color 0.28s ease, color 0.28s ease;
+}
+
+/* Leave breathing room on small screens for the sticky bottom ticket bar */
+@media (max-width: 767px) {
+  body {
+    padding-bottom: calc(var(--mobile-bar-height) + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+p {
+  margin: 0;
+}
+
+/* Visually hidden helper for screen readers */
+.sr-only {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Skip link */
+.skip-link {
+  position: fixed;
+  inset-block-start: -100%;
+  inset-inline-start: 1rem;
+  z-index: 200;
+  padding: 0.75rem 1.25rem;
+  border-radius: var(--radius-sm);
+  background: var(--ted-red);
+  color: var(--ink-on-red);
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  inset-block-start: 1rem;
+  outline: 3px solid var(--spot-warm);
+  outline-offset: 2px;
+}
+
+/* Clear keyboard focus rings everywhere */
+:focus-visible {
+  outline: 2px solid var(--ted-red-bright);
+  outline-offset: 3px;
+}
+
+/* Container & Section scaffolding */
+.container {
+  inline-size: min(100% - 2 * var(--gutter), var(--container-max));
+  margin-inline: auto;
+}
+
+.section {
+  position: relative;
+  padding-block: var(--section-pad);
+}
+
+.section--subtle {
+  background: var(--bg-subtle);
+}
+
+.section-header {
+  display: grid;
+  gap: 0.75rem;
+  max-inline-size: 46rem;
+  margin-block-end: clamp(2rem, 4vw, 3.25rem);
+}
+
+.section-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ted-red-bright);
+}
+
+.section-eyebrow::before {
+  content: '';
+  inline-size: 24px;
+  block-size: 2px;
+  background: var(--ted-red);
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4.2vw, 3.25rem);
+  font-weight: 800;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.section-title em {
+  font-style: italic;
+  color: var(--ted-red-bright);
+}
+
+.section-lead {
+  font-size: clamp(1rem, 1.4vw, 1.12rem);
+  color: var(--ink-muted);
+  max-inline-size: 62ch;
+}
+
+/* Thin animated stage light-line divider between sections */
+.light-divider {
+  position: relative;
+  block-size: 1px;
+  inline-size: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--line) 15%,
+    var(--line-red) 50%,
+    var(--line) 85%,
+    transparent 100%
+  );
+  overflow: hidden;
+}
+
+.light-divider::after {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  inline-size: 220px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--ted-red-bright) 50%,
+    var(--spot-warm) 75%,
+    transparent 100%
+  );
+  opacity: 0.75;
+  transform: translateX(-100%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .light-divider::after {
+    animation: lightSweep 6.5s var(--ease-out) infinite;
+  }
+}
+
+@keyframes lightSweep {
+  0% {
+    transform: translateX(-120%);
+  }
+  55%,
+  100% {
+    transform: translateX(calc(100vw + 120%));
+  }
+}
+
+/* Reusable buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-block-size: 46px;
+  padding: 0.72rem 1.45rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid transparent;
+  font-size: 0.94rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  white-space: nowrap;
+  touch-action: manipulation;
+  transition:
+    transform 0.2s var(--ease-out),
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn--primary {
+  background: var(--ted-red-btn);
+  color: var(--ink-on-red);
+  box-shadow: 0 10px 30px rgba(235, 0, 40, 0.34);
+}
+
+.btn--primary:hover {
+  background: var(--ted-red);
+  box-shadow: 0 14px 36px rgba(235, 0, 40, 0.45);
+  transform: translateY(-2px);
+}
+
+.btn--secondary {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--line-strong);
+}
+
+.btn--secondary:hover {
+  border-color: var(--ted-red-bright);
+  background: light-dark(rgba(235, 0, 40, 0.06), rgba(235, 0, 40, 0.1));
+  transform: translateY(-2px);
+}
+
+.btn--sm {
+  min-block-size: 44px;
+  padding: 0.52rem 1.15rem;
+  font-size: 0.875rem;
+}
+
+/* Thin top scroll-progress indicator */
+.scroll-progress {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline: 0;
+  block-size: 3px;
+  z-index: 150;
+  pointer-events: none;
+  background: transparent;
+}
+
+.scroll-progress__bar {
+  block-size: 100%;
+  inline-size: 100%;
+  transform-origin: left center;
+  background: linear-gradient(90deg, var(--ted-red) 0%, #ff4d63 55%, var(--spot-warm) 100%);
+}
+
+/* One-shot staggered reveal-on-scroll (runs once per element via IntersectionObserver) */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.55s var(--ease-out), transform 0.55s var(--ease-out);
+  }
+  .reveal.is-revealed {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .bento-grid > .reveal:nth-child(2),
+  .editions-grid > .reveal:nth-child(2),
+  .team-grid > .reveal:nth-child(2) {
+    transition-delay: 0.06s;
+  }
+  .bento-grid > .reveal:nth-child(3),
+  .editions-grid > .reveal:nth-child(3),
+  .team-grid > .reveal:nth-child(3) {
+    transition-delay: 0.12s;
+  }
+  .bento-grid > .reveal:nth-child(4),
+  .editions-grid > .reveal:nth-child(4),
+  .team-grid > .reveal:nth-child(4) {
+    transition-delay: 0.18s;
+  }
+}
+
+/* Branded error / fallback card */
+.fallback-screen {
+  min-block-size: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  background:
+    radial-gradient(ellipse 65% 45% at 50% 10%, rgba(235, 0, 40, 0.24), transparent 65%),
+    var(--bg);
+}
+
+.fallback-card {
+  max-inline-size: 32rem;
+  padding: 2.25rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--line-strong);
+  background: var(--bg-elevated);
+  text-align: center;
+  display: grid;
+  gap: 1rem;
+  justify-items: center;
+}
+
+.fallback-code {
+  font-family: var(--font-display);
+  font-size: clamp(3.2rem, 10vw, 4.75rem);
+  font-weight: 900;
+  color: var(--ted-red-bright);
+  line-height: 1;
+}
+
+.fallback-title {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  color: var(--ink);
+}
+
+.fallback-copy {
+  color: var(--ink-secondary);
+  font-size: 1rem;
+}
+
+/* Ensure dialogs lock scroll cleanly without modifying body overflow */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Keep native dialog hidden when closed */
+dialog:not([open]) {
+  display: none;
+}
+
+/* Ensure color scheme toggle switches icons purely via CSS + meta */
+:root .theme-icon-sun {
+  display: none;
+}
+:root .theme-icon-moon {
+  display: inline-flex;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) .theme-icon-sun {
+  display: inline-flex;
+}
+:root:has(> head > meta[name="color-scheme"][content="light"]) .theme-icon-moon {
+  display: none;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:has(> head > meta[name="color-scheme"][content="light dark"]) .theme-icon-sun {
+    display: inline-flex;
+  }
+  :root:has(> head > meta[name="color-scheme"][content="light dark"]) .theme-icon-moon {
+    display: none;
+  }
+}
+
+/* High contrast mode support */
+@media (forced-colors: active) {
+  .light-divider {
+    background: CanvasText;
+  }
+  .btn--primary {
+    border: 2px solid ButtonText;
+  }
+}

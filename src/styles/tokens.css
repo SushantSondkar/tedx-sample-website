@@ -1,0 +1,96 @@
+/* Design Tokens & Color Scheme Mapping
+ * Follows modern light-dark() driven by <meta name="color-scheme">
+ * Dark mode is the default stage experience; toggle pins light or dark.
+ */
+
+:root {
+  color-scheme: dark light;
+
+  &:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+  }
+  &:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+  }
+
+  /* Core brand palette */
+  --ted-red: #eb0028;
+  --ted-red-btn: #d10023; /* 5.5:1+ contrast with #FFFFFF text */
+  --ted-red-bright: light-dark(#bd0020, #ff546b); /* >= 5.7:1 AA text accent in both modes */
+  --ted-red-deep: #9e001b;
+  --spot-warm: #ffe4be;
+  --spot-gold: #f5b971;
+
+  /* Theme-adaptive surfaces & ink using CSS light-dark() — all pairs WCAG AA+ */
+  --bg: light-dark(#f7f3ed, #070709);
+  --bg-elevated: light-dark(#ffffff, #111117);
+  --bg-subtle: light-dark(#efe9e0, #0d0d12);
+  --bg-glass: light-dark(rgba(247, 243, 237, 0.88), rgba(7, 7, 9, 0.84));
+  --bg-card-hover: light-dark(#fffdf9, #171720);
+
+  --ink: light-dark(#141215, #f5f2ec);
+  --ink-secondary: light-dark(#2e2a26, #dcd6cd);
+  --ink-muted: light-dark(#4e4841, #b8b1a7); /* > 7.8:1 in both modes */
+  --ink-on-red: #ffffff;
+
+  --line: light-dark(rgba(20, 18, 21, 0.12), rgba(245, 242, 236, 0.12));
+  --line-strong: light-dark(rgba(20, 18, 21, 0.24), rgba(245, 242, 236, 0.24));
+  --line-red: light-dark(rgba(235, 0, 40, 0.35), rgba(235, 0, 40, 0.45));
+
+  /* Spotlight beam intensity adapts per scheme */
+  --beam-alpha: light-dark(0.11, 0.22);
+  --beam-core: light-dark(rgba(235, 0, 40, 0.08), rgba(255, 228, 190, 0.11));
+  --curtain-color: light-dark(#19080c, #040406);
+  --shadow-lg: light-dark(
+    0 24px 60px rgba(20, 18, 21, 0.12),
+    0 24px 70px rgba(0, 0, 0, 0.65)
+  );
+  --shadow-card: light-dark(
+    0 12px 30px rgba(20, 18, 21, 0.07),
+    0 16px 40px rgba(0, 0, 0, 0.45)
+  );
+
+  /* Typography */
+  --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-devanagari: 'Noto Sans Devanagari', 'Inter', sans-serif;
+
+  /* Spacing & sizing */
+  --container-max: 1200px;
+  --gutter: clamp(1rem, 4vw, 2rem);
+  --section-pad: clamp(4.25rem, 8vw, 6.75rem);
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
+  --header-height: 74px;
+  --mobile-bar-height: 72px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-stage: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Fallback variable mapping if a browser lacks light-dark() */
+@supports not (color: light-dark(#000, #fff)) {
+  :root {
+    --ted-red-btn: #d10023;
+    --ted-red-bright: #ff546b;
+    --bg: #070709;
+    --bg-elevated: #111117;
+    --bg-subtle: #0d0d12;
+    --bg-glass: rgba(7, 7, 9, 0.84);
+    --bg-card-hover: #171720;
+    --ink: #f5f2ec;
+    --ink-secondary: #dcd6cd;
+    --ink-muted: #b8b1a7;
+    --line: rgba(245, 242, 236, 0.12);
+    --line-strong: rgba(245, 242, 236, 0.24);
+    --line-red: rgba(235, 0, 40, 0.45);
+    --beam-alpha: 0.22;
+    --beam-core: rgba(255, 228, 190, 0.11);
+    --curtain-color: #040406;
+    --shadow-lg: 0 24px 70px rgba(0, 0, 0, 0.65);
+    --shadow-card: 0 16px 40px rgba(0, 0, 0, 0.45);
+  }
+}
